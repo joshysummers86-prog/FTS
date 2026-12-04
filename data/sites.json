@@ -1,0 +1,26 @@
+{
+ "sites": [
+  {
+   "category": "NAMED_UNIT",
+   "confirmed": true,
+   "contributors": 3,
+   "device_id": "da:d8:e5:b4:e5:aa",
+   "first_seen": "2026-12-02T00:14:30+00:00",
+   "last_seen": "2026-12-02T00:16:45+00:00",
+   "lat": -26.7,
+   "lon": 153.13,
+   "reports": 3
+  },
+  {
+   "category": "NAMED_UNIT",
+   "confirmed": false,
+   "contributors": 1,
+   "device_id": "00:25:df:aa:bb:01",
+   "first_seen": "2026-12-04T09:00:00+00:00",
+   "last_seen": "2026-12-04T09:00:00+00:00",
+   "lat": -26.7,
+   "lon": 153.13,
+   "reports": 1
+  }
+ ]
+}

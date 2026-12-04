@@ -1,0 +1,53 @@
+name: Submit a sighting
+description: Share a device you saw. No token, no setup - paste the text the app gives you.
+title: "[sighting] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Share one device you saw
+
+        The FTS app builds this for you: **DATA tab → SHARE A SIGHTING → COPY**.
+        Paste the block below and submit. It takes about ten seconds.
+
+        **What is stored:** the device identifier, its label, its type, roughly where it was
+        (rounded to about 100 metres) and when. **What is never stored:** your name, your phone,
+        your exact position, or anything you did not choose to share.
+
+        One person seeing a van is an anecdote. Three people is evidence.
+
+  - type: textarea
+    id: sighting
+    attributes:
+      label: The sighting block
+      description: "Paste exactly what the app copied. One field per line, in the form key then a colon then the value."
+      placeholder: |
+        mac: DA:D8:E5:B4:E5:AA
+        label: Police Surveillance Van 2
+        category: NAMED_UNIT
+        kind: wifi
+        lat: -26.7010
+        lon: 153.1347
+        when: 2026-12-04T08:12:00Z
+        rssi: -67
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: These coordinates are rounded and do not show where I live.
+          required: true
+        - label: I am sharing a device I actually observed, not a guess.
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        A public map of where surveillance equipment has been seen is readable by the people
+        operating it too. That is the cost of publishing. Do not submit anything you would not be
+        comfortable being public.

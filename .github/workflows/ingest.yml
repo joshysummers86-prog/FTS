@@ -1,0 +1,123 @@
+name: ingest
+
+# Sightings arrive two ways, because there are two kinds of contributor:
+#
+#   1. repository_dispatch - the app holding a scoped token. One dispatch per submission.
+#   2. issue submission     - ANYONE, with no token and no setup. They open an issue from the
+#                             template; this workflow parses it and commits the data.
+#
+# The second path is the point. Requiring a fine-grained token meant a contributor had to go into
+# GitHub settings and mint one before they could share a single sighting. That is not public.
+# An issue needs nothing but the GitHub account they already have.
+
+on:
+  repository_dispatch:
+    types: [fts-sighting]
+
+  issues:
+    types: [opened, edited, reopened]
+
+  workflow_dispatch:
+
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fts-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install --quiet requests
+
+      # The issue BODY cannot be passed through an env: block. A multi-line value in env: is
+      # invalid in GitHub Actions and fails the step. Write it to a file from the event payload.
+      - name: Stage the event payload
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          python - <<'PY'
+          import json, os
+          ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+          issue = ev.get("issue") or {}
+          if issue:
+              open("/tmp/fts_issue_body.txt", "w").write(issue.get("body") or "")
+              open("/tmp/fts_issue_title.txt", "w").write(issue.get("title") or "")
+              print("issue body bytes:", len(issue.get("body") or ""))
+          else:
+              payload = ev.get("client_payload") or {}
+              open("/tmp/fts_dispatch.json", "w").write(json.dumps(payload))
+              print("dispatch payload keys:", list(payload.keys()))
+          PY
+
+      - name: Ingest
+        env:
+          # the script needs both of these to talk to the API; the Action supplies them, but they
+          # are NOT in the environment automatically - they have to be passed explicitly.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          FTS_ISSUE_NUMBER: ${{ github.event.issue.number }}
+          FTS_ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          case "${{ github.event_name }}" in
+            issues)             export FTS_MODE=issue ;;
+            repository_dispatch) export FTS_MODE=dispatch ;;
+            *)                  export FTS_MODE=aggregate ;;
+          esac
+          echo "mode=$FTS_MODE"
+          # surface the real error where we can see it, instead of an opaque step failure
+          python publicdb/gh_ingest.py 2>&1 | tee /tmp/fts_ingest.log
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            {
+              echo "Ingest failed (exit $rc)."
+              echo
+              echo '```'
+              tail -30 /tmp/fts_ingest.log 2>/dev/null || echo "no log captured"
+              echo '```'
+            } > /tmp/fts_issue_verdict
+            exit "$rc"
+          fi
+
+      - name: Commit data
+        run: |
+          git config user.name  "fts-ingest"
+          git config user.email "fts-ingest@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "ingest: $(date -u +%FT%TZ)"
+            git push
+          fi
+
+      - name: Close the issue, saying what happened
+        if: github.event_name == 'issues' && always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ -s /tmp/fts_issue_verdict ]; then
+            BODY="$(cat /tmp/fts_issue_verdict)"
+          else
+            BODY="Submission processed. Totals are in data/stats.json."
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body "$BODY" || true
+          gh issue close "$ISSUE_NUMBER" || true
