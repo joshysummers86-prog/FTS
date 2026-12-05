@@ -1,7 +1,7 @@
 {
- "versionCode": 72,
- "versionName": "7.2",
- "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.2/FTS-7.2-signed.apk",
+ "versionCode": 73,
+ "versionName": "7.3",
+ "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.3/FTS-7.3-signed.apk",
  "minVersionCode": 1,
- "notes": "Button regression fix plus 7.2 maintenance. Touch targets restored after the 6.9 visual pass: Btn had clickable placed in the middle of a padding chain so the hit area shrank to the text glyphs, and Card had a fillMaxHeight child inside an unbounded column which collapsed layout and swallowed taps. Also: toolchain jumped to AGP 8.13.2 / Kotlin 2.4.21 / Compose BOM 2026.04.01, pausable composition enabled, Store.kt arrayOf<Any?> type fix for Kotlin 2.4 reified inference."
+ "notes": "Single scanning control. One start/stop button on the radar page: full-width green START SCANNING / red STOP SCANNING. The confusing PAUSE/RESUME button and the duplicate STOP/START SCANNING button are gone. Scanner state reads SCANNING or NOT SCANNING. The around-me list only shows devices while the scanner is really running."
 }
