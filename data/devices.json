@@ -17,6 +17,15 @@
    "last_seen": 1796374800,
    "reports": 1,
    "vendor": ""
+  },
+  {
+   "category": "NAMED_UNIT",
+   "device_id": "d6:35:1d:d4:a5:24",
+   "first_seen": 1796381271,
+   "label": "Telstra hidden sibling",
+   "last_seen": 1796381271,
+   "reports": 1,
+   "vendor": ""
   }
  ]
 }
