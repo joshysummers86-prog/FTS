@@ -1,7 +1,7 @@
 {
- "versionCode": 74,
- "versionName": "7.4",
- "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.4/FTS-7.4-signed.apk",
+ "versionCode": 76,
+ "versionName": "7.6",
+ "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.6/FTS-7.6-signed.apk",
  "minVersionCode": 1,
- "notes": "Light and dark theme. A sun/moon switch in the top bar flips the whole app between the original dark instrument look and a new high-contrast light theme. The radar now has a light ground with darker rings so contacts stay visible in daylight, and every panel, card, label and list follows the switch. Your choice is saved, so the app reopens in whichever theme you last picked."
+ "notes": "Icons, theme, drone fix, map smoothing. Every device on the radar and map now has its own icon: shield=police, van+mast=surveillance, quad-rotor=drone, slashed eye=hidden network, chip=known hardware, question mark=unknown, with a colour legend under the radar. DRONE FIX: the BLE scan used setLegacy(true) which only delivers legacy adverts; modern drones broadcast Remote ID over BLE 5 extended advertising so they were invisible. Scanning now requests extended adverts too and parses Wi-Fi Remote ID. MAP: RSSI smoothed per device so stationary contacts stop jittering; the map only recentres after 3m of real movement; following resumes 6s after you stop panning. TRIAL BANNER now reads the licence observably so it flips the moment a key activates."
 }
