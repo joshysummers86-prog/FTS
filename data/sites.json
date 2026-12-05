@@ -21,6 +21,17 @@
    "lat": -26.7,
    "lon": 153.13,
    "reports": 1
+  },
+  {
+   "category": "NAMED_UNIT",
+   "confirmed": false,
+   "contributors": 1,
+   "device_id": "d6:35:1d:d4:a5:24",
+   "first_seen": "2026-12-04T10:47:51+00:00",
+   "last_seen": "2026-12-04T10:47:51+00:00",
+   "lat": -26.7,
+   "lon": 153.13,
+   "reports": 1
   }
  ]
 }
