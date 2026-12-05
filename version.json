@@ -1,7 +1,7 @@
 {
- "versionCode": 73,
- "versionName": "7.3",
- "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.3/FTS-7.3-signed.apk",
+ "versionCode": 74,
+ "versionName": "7.4",
+ "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.4/FTS-7.4-signed.apk",
  "minVersionCode": 1,
- "notes": "Single scanning control. One start/stop button on the radar page: full-width green START SCANNING / red STOP SCANNING. The confusing PAUSE/RESUME button and the duplicate STOP/START SCANNING button are gone. Scanner state reads SCANNING or NOT SCANNING. The around-me list only shows devices while the scanner is really running."
+ "notes": "Light and dark theme. A sun/moon switch in the top bar flips the whole app between the original dark instrument look and a new high-contrast light theme. The radar now has a light ground with darker rings so contacts stay visible in daylight, and every panel, card, label and list follows the switch. Your choice is saved, so the app reopens in whichever theme you last picked."
 }
