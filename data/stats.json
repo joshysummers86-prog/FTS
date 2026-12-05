@@ -1,10 +1,10 @@
 {
  "confirm_threshold": 3,
- "contributors": 4,
+ "contributors": 5,
  "coord_precision_m": 111,
- "devices": 2,
+ "devices": 3,
  "malformed_records": 0,
- "places": 2,
- "sightings": 4,
- "updated": "2026-12-04T10:43:54.448021+00:00"
+ "places": 3,
+ "sightings": 5,
+ "updated": "2026-12-05T12:04:01.012432+00:00"
 }
