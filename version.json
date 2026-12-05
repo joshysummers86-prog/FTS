@@ -1,7 +1,7 @@
 {
- "versionCode": 76,
- "versionName": "7.6",
- "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.6/FTS-7.6-signed.apk",
+ "versionCode": 77,
+ "versionName": "7.7",
+ "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.7/FTS-7.7-signed.apk",
  "minVersionCode": 1,
- "notes": "Icons, theme, drone fix, map smoothing. Every device on the radar and map now has its own icon: shield=police, van+mast=surveillance, quad-rotor=drone, slashed eye=hidden network, chip=known hardware, question mark=unknown, with a colour legend under the radar. DRONE FIX: the BLE scan used setLegacy(true) which only delivers legacy adverts; modern drones broadcast Remote ID over BLE 5 extended advertising so they were invisible. Scanning now requests extended adverts too and parses Wi-Fi Remote ID. MAP: RSSI smoothed per device so stationary contacts stop jittering; the map only recentres after 3m of real movement; following resumes 6s after you stop panning. TRIAL BANNER now reads the licence observably so it flips the moment a key activates."
+ "notes": "Map icons now grow as you zoom in. Pins scale continuously with zoom: small on a wide view so a busy map stays readable, and up to nearly double size when you zoom right in, so a close-up pin is big and easy to tap. Previously the scale was bucketed and capped at full size past zoom 17, so icons stopped changing size when you zoomed in close. The base pin size is also bigger now."
 }
