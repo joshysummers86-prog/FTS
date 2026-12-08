@@ -1,7 +1,7 @@
 {
- "versionCode": 77,
- "versionName": "7.7",
- "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.7/FTS-7.7-signed.apk",
+ "versionCode": 78,
+ "versionName": "7.8",
+ "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.8/FTS-7.8-signed.apk",
  "minVersionCode": 1,
- "notes": "Map icons now grow as you zoom in. Pins scale continuously with zoom: small on a wide view so a busy map stays readable, and up to nearly double size when you zoom right in, so a close-up pin is big and easy to tap. Previously the scale was bucketed and capped at full size past zoom 17, so icons stopped changing size when you zoomed in close. The base pin size is also bigger now."
+ "notes": "Watchlist tightened 2026-12-08: removed whole-OUI router flags (d4:35:1d, d6:35:1d, d0:db:b7, 18:df:c1) that false-flagged other houses. Exact-MAC only now: evil-twin clone d6:35:1d:d4:a5:22 still flags, own modem and mate's Aetheros vacuum marked safe, Joshy TV remote BT_RC833A_B2 marked safe."
 }
