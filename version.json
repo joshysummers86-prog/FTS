@@ -3,5 +3,5 @@
  "versionName": "7.8",
  "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.8/FTS-7.8-signed.apk",
  "minVersionCode": 1,
- "notes": "Watchlist tightened 2026-12-08: removed whole-OUI router flags (d4:35:1d, d6:35:1d, d0:db:b7, 18:df:c1) that false-flagged other houses. Exact-MAC only now: evil-twin clone d6:35:1d:d4:a5:22 still flags, own modem and mate's Aetheros vacuum marked safe, Joshy TV remote BT_RC833A_B2 marked safe."
+ "notes": "CSV import fixed. Files added on the DATA page were showing as an encoded blob instead of a filename, so they never resolved and could not build anything. The importer now reads the real display name from the file provider, and if the name still gives no hint it sniffs the content (Wigle CSV header, KML, PCAP magic, JSON) so a CSV always resolves. Each source now has a BUILD button that parses the file and shows candidate devices right there, with a per-file result line and one-tap add to the watchlist."
 }
