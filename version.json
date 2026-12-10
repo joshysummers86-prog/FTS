@@ -1,7 +1,7 @@
 {
- "versionCode": 78,
- "versionName": "7.8",
- "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.8/FTS-7.8-signed.apk",
+ "versionCode": 79,
+ "versionName": "7.9",
+ "url": "https://github.com/joshysummers86-prog/FTS/releases/download/v7.9/FTS-7.9-signed.apk",
  "minVersionCode": 1,
- "notes": "CSV import fixed. Files added on the DATA page were showing as an encoded blob instead of a filename, so they never resolved and could not build anything. The importer now reads the real display name from the file provider, and if the name still gives no hint it sniffs the content (Wigle CSV header, KML, PCAP magic, JSON) so a CSV always resolves. Each source now has a BUILD button that parses the file and shows candidate devices right there, with a per-file result line and one-tap add to the watchlist."
+ "notes": "Two fixes. VENDOR NAMES: the OUI database was already naming devices on the radar and map, but the AROUND ME list and the Detections list only showed the raw MAC. Both now show the manufacturer as its own line, so you can tell people what a device actually is. EXPORT: the Wigle CSV export only wrote into the app's private folder and offered a share sheet. There is now a SAVE TO DEVICE button that opens the system file picker so you choose any folder and filename, plus the old app-storage save and share stay as options."
 }
